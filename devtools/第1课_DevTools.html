@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DevTools 第 1 课：断点</title>
+<style>
+  :root { --bd: #e0e0e0; --ink: #222; --muted: #666; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: var(--ink); background: #fafafa; line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--bd); }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .card { background: #fff; border: 1px solid var(--bd); border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+  .card.warn { border-left: 4px solid #ef6c00; }
+  .card.info { border-left: 4px solid #1565c0; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 13.5px; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #2d2d2d; color: #e6e6e6; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  kbd {
+    display: inline-block; min-width: 22px; text-align: center; background: #fff;
+    border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px;
+    padding: 0 6px; font-size: 12px; font-family: inherit;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  th, td { border: 1px solid var(--bd); padding: 7px 10px; text-align: left; }
+  th { background: #f5f5f5; font-weight: 600; }
+  button {
+    font: inherit; padding: 8px 16px; margin: 4px 8px 4px 0; cursor: pointer;
+    background: #1565c0; color: #fff; border: none; border-radius: 6px;
+  }
+  button:hover { background: #0d47a1; }
+  #out {
+    background: #fff; border: 1px solid var(--bd); border-radius: 6px;
+    padding: 12px 14px; margin-top: 10px; font-family: Consolas, monospace;
+    font-size: 14px; min-height: 44px;
+  }
+  .next { margin-top: 34px; font-size: 14px; color: var(--muted); }
+  a { color: #1565c0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>DevTools 第 1 课：断点、Scope、Call Stack</h1>
+  <p class="sub">用 <strong>Chrome</strong> 打开本页。按 <kbd>F12</kbd>（或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>）打开开发者工具。</p>
+
+  <div class="card info">
+    <strong>一句话理解 DevTools</strong><br>
+    你在 C 里查 bug 靠 <code>printf</code> + 重新编译。DevTools 就是<strong>不用重新编译的 printf</strong>，
+    而且能随时把程序<strong>暂停在任意一行</strong>，把当时所有变量摊开给你看 —— 相当于 gdb 的 <code>break</code> + <code>print</code>，
+    但鼠标点点就行。
+  </div>
+
+  <h2>先认识面板（今天只用上面两个）</h2>
+  <table>
+    <tr><th>面板</th><th>干什么</th><th>对应 C 世界</th></tr>
+    <tr><td><strong>Elements</strong></td><td>看网页的 HTML 结构，改样式</td><td>—（新东西）</td></tr>
+    <tr><td><strong>Console</strong></td><td>看日志、直接跑一行 JS</td><td>printf 的输出窗口</td></tr>
+    <tr><td><strong>Sources</strong></td><td>看代码、打断点、单步调试</td><td>gdb</td></tr>
+    <tr><td><strong>Network</strong></td><td>看每个请求、大小、耗时</td><td>抓包</td></tr>
+    <tr><td><strong>Application</strong></td><td>看 localStorage、Cookie</td><td>—</td></tr>
+  </table>
+
+  <h2>四个必背快捷键</h2>
+  <table>
+    <tr><th>按键</th><th>名字</th><th>作用</th><th>gdb 里对应</th></tr>
+    <tr><td><kbd>F8</kbd></td><td>继续</td><td>跑到下一个断点</td><td>continue</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>单步跳过</td><td>执行这一行，不进入函数</td><td>next</td></tr>
+    <tr><td><kbd>F11</kbd></td><td>单步进入</td><td>执行这一行，钻进函数里</td><td>step</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F11</kbd></td><td>跳出</td><td>把当前函数跑完</td><td>finish</td></tr>
+  </table>
+
+  <h2>实验 A：块级作用域</h2>
+  <p><strong>现象：</strong>点下面的按钮会报错。<strong>目标：</strong>开启断点，亲眼看 <code>discountRate</code> 在 Scope 面板里消失。</p>
+  <ol>
+    <li>按 <kbd>F12</kbd> → 点顶部 <strong>Sources</strong></li>
+    <li>左边文件树里点开 <code>第1课_DevTools.js</code></li>
+    <li>在 <strong>第 21 行</strong>（<code>if (price &gt; 200) {</code> 那一行）的行号上<strong>点一下</strong>，出现蓝色小箭头 = 断点已下</li>
+    <li>点下面的「跑实验 A」按钮 —— 程序会停在第 21 行，整行变蓝</li>
+    <li>看右侧 <strong>Scope（作用域）</strong> 面板：现在有 <code>price</code>、<code>rate</code>，还没有 <code>discountRate</code></li>
+    <li>按 <kbd>F10</kbd> 走一行，再按一次 <kbd>F10</kbd> —— 看 <code>discountRate</code> <strong>出现又消失</strong></li>
+    <li>再按 <kbd>F10</kbd> 到 <code>return</code> 那行，报错跳出来：此时 <code>discountRate</code> 已经不在作用域里了</li>
+  </ol>
+  <p><strong>你要得到的结论：</strong><code>let</code> 声明的变量只活在它所在的那对 <code>{}</code> 里。C 里你在 <code>if</code> 里定义的变量，出了大括号也不能用 —— 一样的规则。</p>
+  <p><strong>修好它：</strong>把 <code>experimentA</code> 改成能返回 269.1（299 × 0.9）。</p>
+
+  <h2>实验 B：类型</h2>
+  <p><strong>现象：</strong>显示 "31"，正确答案是 4。<strong>目标：</strong>用 Watch 面板看 <code>count</code> 的真类型。</p>
+  <ol>
+    <li>在第 <strong>39 行</strong>（<code>const count = input.value;</code>）下断点</li>
+    <li>点「跑实验 B」，停住</li>
+    <li>右侧 <strong>Watch</strong> 面板点 <code>+</code>，输入 <code>typeof count</code>，回车</li>
+    <li>看到的应该是 <code>"string"</code> —— 不是 number</li>
+    <li>再 F10 走到 <code>const total = count + 1;</code>，Watch 里加 <code>total</code>，看到 <code>"31"</code></li>
+  </ol>
+  <p><strong>结论：</strong>从输入框、URL、文件读出来的都是字符串。<code>+</code> 号两边只要有一边是字符串，就是拼接。</p>
+  <p><strong>修好它：</strong>让它返回数字 4。</p>
+
+  <h2>实验 C：异步顺序</h2>
+  <p><strong>现象：</strong>返回「还没有好」，但一秒后变量其实变了。<strong>目标：</strong>看 <code>setTimeout</code> 的回调是怎么被"跳过"的。</p>
+  <ol>
+    <li>在第 <strong>53 行</strong>（<code>let result = '还没有好';</code>）下断点</li>
+    <li>点「跑实验 C」，停住</li>
+    <li>按 <kbd>F10</kbd> 走三行，注意 <code>setTimeout(...)</code> 这一行是<strong>一下子跳过去</strong>的 —— 里面的箭头函数根本没执行，只是"登记"了一下</li>
+    <li>走到 <code>return</code> 时，Watch 里 <code>result</code> 仍然是 <code>"还没有好"</code></li>
+  </ol>
+  <p><strong>结论：</strong><code>setTimeout(fn, 0)</code> 不是"立刻执行"，而是"排在当前代码后面再执行"。JS 是单线程的，这点和你 C 里的信号/回调不一样，第 3 阶段专门讲。</p>
+
+  <h2>动手</h2>
+  <button onclick="runExperiment('A')">跑实验 A</button>
+  <button onclick="runExperiment('B')">跑实验 B</button>
+  <button onclick="runExperiment('C')">跑实验 C</button>
+  <div id="out">点一个按钮看看。</div>
+
+  <h2>Console 里顺手练 6 个</h2>
+  <p>在 Console 标签（不是 Sources）里，一行一行贴，先猜再回车：</p>
+<pre>console.log('hello', 42, [1,2,3])
+console.table([{name:'a',age:18},{name:'b',age:20}])
+console.time('计时'); for(let i=0;i<1e6;i++); console.timeEnd('计时')
+console.dir(document.body)
+$0
+copy('这段字被复制到剪贴板了')</pre>
+  <p><code>console.table</code> 打印数组对象特别好看，以后调试对象先想到它。<code>$0</code> 是你在 Elements 面板里选中的元素。</p>
+
+  <div class="card warn">
+    <strong>今天的自测清单</strong>
+    <ol>
+      <li>不开鼠标，只用键盘让程序停在某一行 —— <kbd>F12</kbd> → <kbd>Ctrl</kbd>+<kbd>P</kbd> → 输文件名 → <kbd>Ctrl</kbd>+<kbd>G</kbd> → 输行号</li>
+      <li>说出 Scope 面板里 Local / Closure / Global 三个区分别放什么</li>
+      <li>三个实验都修好，并且是在<strong>断点停下之后</strong>才改的</li>
+    </ol>
+  </div>
+
+  <p class="next">
+    ← 返回 <a href="../index.html">学习目录</a>　|　
+    回到 <a href="../练习/第1课_值与类型.html">第 1 课练习</a>
+  </p>
+
+</div>
+<script src="第1课_DevTools.js"></script>
+</body>
+</html>

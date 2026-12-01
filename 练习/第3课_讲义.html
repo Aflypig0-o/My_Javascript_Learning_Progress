@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 3 课 讲义：数组工具箱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 3 课 讲义：数组工具箱</h1>
+  <p class="sub">专门治「C 手搓惯了，看见 map / filter 不敢用」。每一段都是「你 C 里怎么写」和「JS 里怎么写」并排。</p>
+
+  <div class="card hot">
+    <strong>按 <kbd>F12</kbd> 看 Console。</strong><br>
+    核心就一句话：<strong>map / filter / reduce 不是魔法，就是把你那个 for 循环起了个名字。</strong>
+  </div>
+
+  <div class="card info">
+    <strong>这课的 10 段</strong>
+    <ol>
+      <li>为什么会有这些方法（三个基本动作的组合）</li>
+      <li>一张对照表 —— 收藏这一张就够</li>
+      <li>reduce 求和（带逐行演示，看清 acc 怎么变）</li>
+      <li>map</li>
+      <li>filter</li>
+      <li>find / some / every / includes</li>
+      <li>sort —— <strong>有坑，重点看</strong></li>
+      <li>join / split / slice / Math.max(...) / Set 去重</li>
+      <li>链式调用（流水线）</li>
+      <li>什么时候不该用</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <strong>心智模型</strong>
+    <p style="margin:6px 0 0">
+      你在 C 里处理数组，永远是这三个动作的组合：<br>
+      ① 遍历　② 判断　③ 往新数组放<br>
+      JS 把常见组合起了名字：map = ①③，filter = ①②③，reduce = ①+累加器，find = ①②（找到就停）。
+    </p>
+  </div>
+
+  <p class="nav">
+    ← <a href="../index.html">目录</a>　|　
+    <a href="第2课_讲义.html">第 2 课</a>　|　
+    读完去做 <a href="第3课_习题.html">第 3 课 习题（10 题，每题两种写法）</a>
+  </p>
+
+</div>
+<script src="第3课_讲义.js"></script>
+</body>
+</html>

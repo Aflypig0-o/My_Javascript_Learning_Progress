@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>JS 学习目录</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 24px;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8; color: #222; line-height: 1.6;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 14px; margin-bottom: 30px; }
+  .grid { display: grid; gap: 12px; }
+  .card, a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #e3e3e3; border-radius: 10px;
+    padding: 16px 20px;
+  }
+  a.card { transition: box-shadow .15s, transform .15s; }
+  a.card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); transform: translateY(-1px); }
+  .tag {
+    display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px;
+    margin-bottom: 6px; background: #e8f0fe; color: #1565c0;
+  }
+  .tag.ex { background: #f3e5f5; color: #6a1b9a; }
+  .tag.dev { background: #fff3e0; color: #ef6c00; }
+  .tag.doc { background: #e8f5e9; color: #2e7d32; }
+  .tag.new { background: #c8e6c9; color: #1b5e20; }
+  .title { font-size: 16px; font-weight: 600; }
+  .desc { font-size: 13.5px; color: #666; margin-top: 3px; }
+  h2 { font-size: 15px; color: #888; font-weight: 600; margin: 30px 0 10px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JS + DevTools</h1>
+  <p class="sub">从 C 来 —— 语法三天，规则六周。讲义按顺序做，都不需要联网。</p>
+
+  <h2>第 1 课　值与类型</h2>
+  <div class="row">
+    <a class="card" href="练习/第1课_值与类型.html">
+      <span class="tag">讲义</span>
+      <div class="title">变量没有类型，值才有</div>
+      <div class="desc">10 组内容全在 Console 里，末尾 5 个小练习。</div>
+    </a>
+    <a class="card" href="devtools/第1课_DevTools.html">
+      <span class="tag dev">DevTools</span>
+      <div class="title">断点、Scope、Call Stack</div>
+      <div class="desc">3 个故意的 bug。等做完第 2、3 课再回来做这个更顺。</div>
+    </a>
+  </div>
+
+  <h2>第 2 课　语法速成 <span style="color:#2e7d32;font-size:12px">← 新</span></h2>
+  <div class="row">
+    <a class="card" href="练习/第2课_讲义.html">
+      <span class="tag">讲义</span>
+      <div class="title">12 段，全部对照 C</div>
+      <div class="desc">变量 / 输出 / 运算 / 条件 / 循环 / 函数 / 数组 / 对象 / 比较 / C 习惯对照表。</div>
+    </a>
+    <a class="card" href="练习/第2课_习题.html">
+      <span class="tag ex">习题</span>
+      <div class="title">10 题，23 个检查点</div>
+      <div class="desc">闰年、位数、默认参数、浮点误差、星号三角。</div>
+    </a>
+  </div>
+
+  <h2>第 3 课　数组工具箱 <span style="color:#2e7d32;font-size:12px">← 新</span></h2>
+  <div class="row">
+    <a class="card" href="练习/第3课_讲义.html">
+      <span class="tag">讲义</span>
+      <div class="title">手搓 vs map/filter/reduce</div>
+      <div class="desc">每一段都是「你 C 里怎么写」和「JS 里怎么写」并排。sort 的坑也在里面。</div>
+    </a>
+    <a class="card" href="练习/第3课_习题.html">
+      <span class="tag ex">习题</span>
+      <div class="title">10 题，每题两种写法</div>
+      <div class="desc">求和、筛选、排序、去重、计数、链式综合。</div>
+    </a>
+  </div>
+
+  <h2>备查</h2>
+  <div class="row">
+    <a class="card" href="DevTools速查.md">
+      <span class="tag doc">速查</span>
+      <div class="title">DevTools 速查表</div>
+      <div class="desc">快捷键、面板、控制台 API、报错翻译。</div>
+    </a>
+    <a class="card" href="README.md">
+      <span class="tag doc">路线</span>
+      <div class="title">6 周学习路线</div>
+      <div class="desc">现状评估、课程安排、和 Java 怎么并行。</div>
+    </a>
+  </div>
+
+  <h2>后面的课</h2>
+  <div class="grid">
+    <div class="card" style="opacity:.5">
+      <span class="tag">第 4 课</span>
+      <div class="title">闭包与作用域链</div>
+      <div class="desc">待解锁</div>
+    </div>
+    <div class="card" style="opacity:.5">
+      <span class="tag">第 5 课</span>
+      <div class="title">this、原型链、class</div>
+      <div class="desc">待解锁</div>
+    </div>
+    <div class="card" style="opacity:.5">
+      <span class="tag">第 6 课</span>
+      <div class="title">异步：回调 → Promise → await</div>
+      <div class="desc">待解锁</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
