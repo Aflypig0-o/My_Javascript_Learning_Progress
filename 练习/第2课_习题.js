@@ -90,7 +90,7 @@ function greet(name) {
  *    max3(-1, -5, -3) → -1
  * ------------------------------------------------------------ */
 function max3(a, b, c) {
-  let max = 0;
+  let max = a;
   if(b > max) max = b;
   if(c > max) max = c;
   return max;
@@ -107,7 +107,7 @@ function max3(a, b, c) {
  *      ② s.repeat(n)（JS 内置）
  * ------------------------------------------------------------ */
 function repeatStr(s, n) {
-  // TODO
+  return s.repeat(n);
 }
 
 
@@ -119,7 +119,11 @@ function repeatStr(s, n) {
  *    先写 for 循环版；再想想高斯公式 n*(n+1)/2 怎么写
  * ------------------------------------------------------------ */
 function sumTo(n) {
-  // TODO
+  let sum = 0;
+  for(let i = 1;i<n+1;i++){
+    sum += i;
+  }
+  return sum;
 }
 
 
@@ -134,7 +138,7 @@ function sumTo(n) {
  *    要保留一位小数：Number(x.toFixed(1))
  * ------------------------------------------------------------ */
 function toF(c) {
-  // TODO
+  return Number((c*9/5+32).toFixed(1));
 }
 
 
@@ -147,7 +151,13 @@ function toF(c) {
  *    要求用 for...of 遍历字符串（不用下标）
  * ------------------------------------------------------------ */
 function countChar(s, ch) {
-  // TODO
+  let num = 0;
+  for(let n of s){
+    if(n === ch){
+      num++;
+    }
+  }
+  return num;
 }
 
 
@@ -165,11 +175,15 @@ function countChar(s, ch) {
  *    提示：'*'.repeat(i) 就是 i 个星号
  * ------------------------------------------------------------ */
 function printNumbers() {
-  // TODO
+  for(let i=1;i<11;++i){
+    console.log(i);
+  }
 }
 
 function printTriangle() {
-  // TODO
+  for(let i=1;i<6;++i){
+    console.log('*'.repeat(i));
+  }
 }
 
 

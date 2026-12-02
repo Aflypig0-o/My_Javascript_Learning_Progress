@@ -18,11 +18,15 @@
  *    写完之后看一眼：两个函数是不是干同一件事？
  * ------------------------------------------------------------ */
 function sumByLoop(arr) {
-  // TODO：for 循环
+  let sum = 0;
+  for(let i of arr){
+    sum += i;
+  }
+  return sum;
 }
 
 function sumByReduce(arr) {
-  // TODO：arr.reduce((acc, n) => acc + n, 0)
+  return arr.reduce((acc,n) => acc + n , 0);
 }
 
 
@@ -33,7 +37,18 @@ function sumByReduce(arr) {
  *    average([])            → 0     （空数组别除零，直接返回 0）
  * ------------------------------------------------------------ */
 function average(scores) {
-  // TODO
+  let sum = 0;
+  let count = 0;
+  if(scores == null || scores.length === 0){
+    return 0;
+  }
+  else{
+    for(let i of scores){
+      sum += i;
+      count++;
+    }
+    return sum / count;
+  }
 }
 
 
@@ -44,7 +59,8 @@ function average(scores) {
  *    要求：用 map，并且不能改动传入的原数组
  * ------------------------------------------------------------ */
 function boost(scores) {
-  // TODO
+  const new_score = scores.map(n => n+5);
+  return new_score;
 }
 
 
@@ -55,11 +71,19 @@ function boost(scores) {
  *    passByFilter([88, 45, 92]) → [88, 92]
  * ------------------------------------------------------------ */
 function passByLoop(scores) {
-  // TODO：for + if + push
+  let qualified = [];
+  let i = 0;
+  for(const n of scores){
+    if(n >= 60){
+      qualified[i] = n;
+      i++;
+    }
+  }
+  return qualified;
 }
 
 function passByFilter(scores) {
-  // TODO：filter
+  return scores.filter(n => n >= 60);
 }
 
 
@@ -72,7 +96,7 @@ function passByFilter(scores) {
  *    （先想想：不用 Math.max 的话，C 版你怎么写？）
  * ------------------------------------------------------------ */
 function topScore(scores) {
-  // TODO
+  return Math.max(...scores);
 }
 
 
@@ -88,11 +112,16 @@ function topScore(scores) {
  *    firstByFilter 用 find，找不到时 find 返回 undefined，你要转成 -1。
  * ------------------------------------------------------------ */
 function firstByLoop(scores, min) {
-  // TODO
-}
+  for(n of scores){
+    if(n >= min)return n;
+    }
+    return -1;
+  }
 
 function firstByFilter(scores, min) {
-  // TODO
+  let first = scores.find(n => n>=min);
+  if(first == null) return -1;
+  else return first;
 }
 
 
@@ -104,7 +133,7 @@ function firstByFilter(scores, min) {
  *    比较函数：(a, b) => a - b
  * ------------------------------------------------------------ */
 function sortAsc(arr) {
-  // TODO
+  return [...arr].sort((a,b) => a-b);
 }
 
 
@@ -112,11 +141,11 @@ function sortAsc(arr) {
  * 8. 去重，保持原来第一次出现的顺序
  *    unique([3, 1, 3, 2, 1]) → [3, 1, 2]
  *
- *    提示：[...new Set(arr)]
+ *    提示：[...new Set(arr)]`
  *    （想想 C 里你要怎么做：先排序再去重？还是哈希表？）
  * ------------------------------------------------------------ */
 function unique(arr) {
-  // TODO
+  return [...new Set(arr)];
 }
 
 
@@ -130,7 +159,7 @@ function unique(arr) {
  *    这一题就是 C 里"哈希表计数"的写法，慢慢体会。
  * ------------------------------------------------------------ */
 function countWords(words) {
-  // TODO
+  
 }
 
 
