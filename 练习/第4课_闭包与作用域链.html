@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 4 课 讲义：闭包与作用域链</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 4 课 讲义：闭包与作用域链</h1>
+  <p class="sub">这一课回答一个问题：<strong>函数为什么能记住它出生时的变量？</strong>
+  你在 C 里写不出来的东西，JS 用 3 行就能写。</p>
+
+  <div class="card hot">
+    <strong>按 <kbd>F12</kbd> 看 Console。</strong><br>
+    核心就一句话：<strong>闭包不是"变量被复制了一份"，是"变量的盒子被留住了"。</strong><br>
+    想明白这一句，闭包就不神秘了。
+  </div>
+
+  <div class="card info">
+    <strong>这课的 8 段</strong>
+    <ol>
+      <li>作用域链：一层层的房间（先建心智模型）</li>
+      <li>第 1 个证据：函数记住的是"名字"，不是"值"</li>
+      <li>正题：函数返回函数，局部变量还能活着吗？</li>
+      <li><strong>先猜后跑</strong>：三个经典陷阱（<code>var</code> vs <code>let</code>）</li>
+      <li>闭包的正式定义</li>
+      <li>最实用的三种用法：私有状态 / 工厂函数 / 记忆上下文</li>
+      <li><strong>防抖</strong>：闭包的第一次真实用途（后面项目要用）</li>
+      <li>闭包的内存代价（必须知道的坑）</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <strong>你 C 里的对照</strong>
+    <p style="margin:6px 0 0">
+      <code>static int count = 0;</code> —— 函数返回后变量不消失，但全局只有一个。<br>
+      <strong>闭包 = 可以有无数个、各自独立的 static 变量组。</strong><br>
+      你在结构体里塞函数指针（C 版虚函数表）那个手法，第 5 课会和 JS 的原型链对照着讲。
+    </p>
+  </div>
+
+  <div class="card hot">
+    <strong>第 4 段有个"先猜后跑"，别跳过</strong>
+    <p style="margin:6px 0 0">
+      <code>for (var i = 0; i &lt; 3; i++) fns.push(() =&gt; i)</code> 的结果是 <code>[0,1,2]</code> 还是 <code>[3,3,3]</code>？<br>
+      先在纸上写答案，再往下滚。猜错的那一次才是真正学到的东西。
+    </p>
+  </div>
+
+  <p class="nav">
+    ← <a href="../index.html">目录</a>　|　
+    <a href="第3课_讲义.html">第 3 课</a>　|　
+    读完去做 <a href="第4课_习题.html">第 4 课 习题（10 题，第 1 题是补第 1 课的热身）</a>
+  </p>
+
+</div>
+<script src="第4课_讲义.js"></script>
+</body>
+</html>

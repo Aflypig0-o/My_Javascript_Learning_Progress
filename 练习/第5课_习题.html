@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 5 课 习题：this、原型链、class</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 5 课 习题：this、原型链、class（10 题）</h1>
+  <p class="sub">改 <code>第5课_习题.js</code>。按 <kbd>F12</kbd>，把 ❌ 变成 ✅。</p>
+
+  <div class="card info">
+    <strong>题目一览</strong>
+    <ol>
+      <li><code>this</code> 的四种绑定 —— 三处"故意写错的调用"，你来修</li>
+      <li><code>Point</code> 构造函数 + <code>prototype</code> 挂方法</li>
+      <li>方法共享的证明（<em>不用写代码，验证第 2 题</em>）</li>
+      <li>把第 2 题改写成 <code>class</code></li>
+      <li><strong>继承</strong>：<code>Animal</code> / <code>Dog</code>，用 <code>super</code>（你在 C 里的动物结构体）</li>
+      <li>老写法继承：<code>Object.create</code> + <code>constructor</code> 修正</li>
+      <li><strong>bind 实战</strong>：让方法被单独拿出来调用也不丢 <code>this</code></li>
+      <li>getter / setter：年龄限制在 0～150</li>
+      <li>手工遍历原型链 <code>describeChain</code></li>
+      <li><strong>综合</strong>：闭包存数据 + bind 焊方法（第 4 课 + 第 5 课）</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <strong>提示</strong>
+    <ul>
+      <li>第 1 题没有唯一答案：<code>call</code>、<code>bind</code>、挂到对象上再调 —— 都行，自测只看结果。<strong>但要能说出为什么。</strong></li>
+      <li>第 3 题又是"免费体检"：第 2 题方法挂对位置它自动过；❌ 说明你挂 <code>this</code> 上了</li>
+      <li>第 5 题：<code>sound()</code> 父类没有，要你在 <code>Dog</code> 里加，内容是 <code>super.speak()</code></li>
+      <li>第 6 题：<code>Dog2.prototype = Animal2.prototype</code> 是<b>错的</b>，要 <code>Object.create</code></li>
+      <li>第 8 题：getter 里不能写 <code>this.age</code>，会无限递归 —— 用 <code>this._age</code></li>
+      <li>第 9 题：用 <code>Object.getPrototypeOf</code> 逐层走，别用 <code>in</code> 一把梭；链的尽头是 <code>null</code></li>
+    </ul>
+  </div>
+
+  <div class="card ok">
+    <strong>做完之后，跟你的 C 代码对一遍</strong>
+    <p style="margin:6px 0 0">
+      第 5、6 题就是你 C 里 <code>Animal</code> / <code>Dog</code> 那套写法的 JS 版：<br>
+      <code>struct Dog { struct Animal base; }</code> → <code>Object.create(Animal.prototype)</code><br>
+      <code>Animal_init(&amp;dog-&gt;base)</code> → <code>super(name)</code> / <code>Animal.call(this, name)</code><br>
+      <code>(struct Animal*)dog</code> → 一个字都不用写，引擎自动沿 <code>__proto__</code> 找<br>
+      写完这两个题，你就算真正"跨语言"了。
+    </p>
+  </div>
+
+  <p class="nav">
+    ← <a href="第5课_this原型class.html">回讲义</a>　|　
+    <a href="../index.html">目录</a>　|　
+    做完去 <a href="../学习计划-后续.md">看后续计划</a>
+  </p>
+
+</div>
+<script src="第5课_习题.js"></script>
+</body>
+</html>

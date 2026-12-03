@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 4 课 习题：闭包与作用域链</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 4 课 习题：闭包与作用域链（10 题）</h1>
+  <p class="sub">改 <code>第4课_习题.js</code>。打开后按 <kbd>F12</kbd>，把 Console 里的 ❌ 变成 ✅。</p>
+
+  <div class="card hot">
+    <strong>第 1 题是补第 1 课的热身</strong>
+    <p style="margin:6px 0 0">
+      <code>12-02</code> 备份里，第 1 课末尾 5 个函数体全是 <code>// 在这里写</code>（12-01 你写过，后来被覆盖空了）。<br>
+      这 5 个是后面所有项目的螺丝钉 —— 别翻旧备份，现在重写一遍。15 分钟搞定。
+    </p>
+  </div>
+
+  <div class="card info">
+    <strong>题目一览</strong>
+    <ol>
+      <li><strong>热身</strong>：第 1 课漏掉的 5 个（求和 / 最大值 / 负数归零 / 造对象 / 模板字符串）</li>
+      <li>计数器 <code>makeCounter</code>：最基础的闭包</li>
+      <li>两个计数器互不干扰（<em>不用写代码，验证第 2 题</em>）</li>
+      <li>带步长的计数器 <code>makeCounterBy(step)</code></li>
+      <li>私有变量：银行账户，余额藏在闭包里</li>
+      <li>限次执行 <code>limitCalls(fn, n)</code></li>
+      <li>记忆化 <code>memoize</code>（缓存对象 + <code>in</code> 的坑）</li>
+      <li>循环陷阱：让三个函数分别返回 0、1、2</li>
+      <li>一次性初始化 <code>makeLazyInit</code></li>
+      <li><strong>防抖</strong> <code>debounce2</code> + <code>.cancel()</code>（异步题，450ms 后才出分）</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <strong>提示</strong>
+    <ul>
+      <li>第 3 题是"免费的体检"：第 2 题写对了它自动过；它 ❌ 说明你在 <code>makeCounter</code> 外面留了变量 —— 那就是 <code>var</code> 循环陷阱同一个病根</li>
+      <li>第 7 题：用 <code>n in cache</code> 而不是 <code>cache[n] === undefined</code>，想想为什么</li>
+      <li>第 9 题：不能只写 <code>if (!value)</code>，因为 <code>initFn()</code> 可能返回 <code>0</code> 或 <code>''</code></li>
+      <li>第 10 题：自测是<b>异步</b>的，页面打开后要等约 0.5 秒才会打总分，别以为卡住了</li>
+    </ul>
+  </div>
+
+  <div class="card ok">
+    <strong>做完之后，问自己三个问题</strong>
+    <ol style="margin:6px 0 0">
+      <li>第 2 题里 <code>count</code> 为什么外面读不到？（<b>不是</b>因为"它是局部的"——函数都返回了，局部早该没了）</li>
+      <li>第 5 题里 <code>acct.balance</code> 是 <code>undefined</code>，那余额存在哪？</li>
+      <li>第 8 题 <code>var</code> 版为什么是 <code>[3,3,3]</code>？想一下你在 C 里存 <code>&amp;i</code> 的场景</li>
+    </ol>
+  </div>
+
+  <p class="nav">
+    ← <a href="第4课_闭包与作用域链.html">回讲义</a>　|　
+    <a href="../index.html">目录</a>　|　
+    做完去 <a href="../学习计划-后续.md">看后续计划</a>
+  </p>
+
+</div>
+<script src="第4课_习题.js"></script>
+</body>
+</html>

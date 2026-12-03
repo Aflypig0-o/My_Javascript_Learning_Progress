@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 5 课 讲义：this、原型链、class</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>第 5 课 讲义：this、原型链、class</h1>
+  <p class="sub">这一课把你 C 里"结构体 + 函数指针 + 首成员嵌入 + 强转"那套东西，
+  换成 JS 的写法。你会发现：<strong>你早就会了，只是名字不一样。</strong></p>
+
+  <div class="card hot">
+    <strong>按 <kbd>F12</kbd> 看 Console。</strong><br>
+    核心就一句话：<strong>this 不看你在哪写的，看你怎么调的。</strong><br>
+    所以本课每个例子都会把 this 打印出来，看现象别背规则。
+  </div>
+
+  <div class="card info">
+    <strong>这课的 8 段</strong>
+    <ol>
+      <li>先立规矩：不加 <code>function</code> 的 <code>this</code> 是定时炸弹</li>
+      <li><strong>四种绑定</strong>：隐式 / 显式 / 默认 / new</li>
+      <li>优先级：新 &gt; 显式 &gt; 隐式 &gt; 默认</li>
+      <li><strong>经典事故</strong>：把方法当变量传走，<code>this</code> 就丢了</li>
+      <li>箭头函数：<code>this</code> 不跟着调用者跑</li>
+      <li><strong>原型链</strong>：你 C 里的虚函数表，交给语言</li>
+      <li>继承：原型链怎么"接上一代"</li>
+      <li><code>class</code>：不是新东西，是上面那堆的语法糖</li>
+    </ol>
+  </div>
+
+  <div class="card ok">
+    <strong>和 Java 的关系 —— 这课是桥梁</strong>
+    <p style="margin:6px 0 0">
+      <code>class</code> / <code>extends</code> / <code>super</code> / getter / <code>instanceof</code>，
+      这些你在 Java 里天天写。<strong>学完这一课，回头推 Java 第 2 关会明显顺。</strong><br>
+      唯一的区别：Java 字段在编译期声明好、类型固定；JS 随时能加字段，没人拦你。
+    </p>
+  </div>
+
+  <div class="card">
+    <strong>本课的写法说明</strong>
+    <p style="margin:6px 0 0">
+      第 6、7 段故意<b>先不用</b> <code>class</code>，用老写法把「构造函数 + prototype + Object.create」
+      一步步搭出来 —— 因为那才是底层，<code>class</code> 只是包了层壳。<br>
+      看懂了老写法，第 7 段的 <code>class</code> 你会觉得"就这？"。
+    </p>
+  </div>
+
+  <p class="nav">
+    ← <a href="../index.html">目录</a>　|　
+    <a href="第4课_闭包与作用域链.html">第 4 课</a>　|　
+    读完去做 <a href="第5课_习题.html">第 5 课 习题（10 题）</a>
+  </p>
+
+</div>
+<script src="第5课_讲义.js"></script>
+</body>
+</html>
